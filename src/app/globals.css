@@ -132,15 +132,12 @@ html,
 body {
   max-width: 100%;
   overflow-x: clip;
+  transition: background-color 150ms ease, color 150ms ease;
 }
-html,
-body {
-  transition: background-color 220ms ease-out, color 220ms ease-out;
-}
-*,
-*::before,
-*::after {
-  transition-property: background-color, border-color, color, fill, stroke;
-  transition-duration: 200ms;
-  transition-timing-function: ease-out;
+
+body [class*="bg-"],
+body [class*="border-"] {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
 }
