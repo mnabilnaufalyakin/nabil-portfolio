@@ -60,15 +60,15 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <div
             role="group"
             aria-label="Language Switcher"
-            className="inline-flex items-center rounded-lg border border-border bg-muted/50 p-0.5"
+            className="inline-flex shrink-0 items-center rounded-lg border border-border bg-muted/50 p-0.5"
           >
             <Globe
               aria-hidden="true"
-              className="ml-2 mr-1 h-3.5 w-3.5 text-muted-foreground"
+              className="ml-2 mr-1 h-3.5 w-3.5 shrink-0 text-muted-foreground"
             />
             {(["id", "en"] as const).map((lang) => (
               <button
@@ -76,7 +76,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => handleLocaleChange(lang)}
                 className={cn(
-                  "rounded-md px-2 py-1 font-mono text-xs font-medium uppercase transition-colors",
+                  "shrink-0 whitespace-nowrap rounded-md px-2 py-1 font-mono text-xs font-medium uppercase transition-colors duration-150 ease-out",
                   locale === lang
                     ? "bg-primary text-primary-foreground shadow-2xs"
                     : "text-muted-foreground hover:text-foreground"
@@ -94,7 +94,7 @@ export function Navbar() {
             onClick={handleToggleTheme}
             aria-label={isDark ? t.themeToLight : t.themeToDark}
             title={isDark ? t.themeToLight : t.themeToDark}
-            className="h-8 w-8 rounded-lg"
+            className="h-8 w-8 shrink-0 rounded-lg transition-colors duration-150 ease-out"
           >
             {mounted ? (
               isDark ? (

@@ -36,7 +36,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
       attribute="class"
       defaultTheme="dark"
       enableSystem
-      disableTransitionOnChange
     >
       <LanguageProvider>{children}</LanguageProvider>
     </NextThemesProvider>
