@@ -1,0 +1,288 @@
+"use client";
+
+import * as React from "react";
+import { z } from "zod";
+import { useForm, type Resolver } from "react-hook-form";
+import { CheckCircle2, Briefcase, Code2, Mail, Send } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/components/providers";
+import { dictionary } from "@/data/dictionary";
+import { BlurFade } from "@/components/motion-primitives";
+
+const contactSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Nama / Name must be at least 2 characters"),
+  email: z
+    .string()
+    .trim()
+    .email("Masukkan alamat email yang valid / Enter a valid email"),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Pesan / Message must be at least 10 characters"),
+});
+
+type ContactFormValues = z.infer<typeof contactSchema>;
+
+const contactResolver: Resolver<ContactFormValues> = async (values) => {
+  const parsed = contactSchema.safeParse(values);
+  if (parsed.success) {
+    return { values: parsed.data, errors: {} };
+  }
+
+  const fieldErrors: Record<string, { type: string; message: string }> = {};
+  for (const issue of parsed.error.issues) {
+    const key = String(issue.path[0] ?? "root");
+    if (!fieldErrors[key]) {
+      fieldErrors[key] = {
+        type: issue.code,
+        message: issue.message,
+      };
+    }
+  }
+
+  return {
+    values: {},
+    errors: fieldErrors as never,
+  };
+};
+
+const DIRECT_LINKS = [
+  {
+    label: "Email",
+    value: "mnabilnaufalyakin@gmail.com",
+    href: "mailto:mnabilnaufalyakin@gmail.com",
+    icon: Mail,
+    external: false,
+  },
+  {
+    label: "GitHub",
+    value: "github.com/mnabilnaufalyakin",
+    href: "https://github.com/mnabilnaufalyakin",
+    icon: Code2,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/muhammad-nabil-naufal-yakin",
+    href: "https://linkedin.com",
+    icon: Briefcase,
+    external: true,
+  },
+];
+
+export function ContactSection() {
+  const { locale } = useLanguage();
+  const t = dictionary[locale].contact;
+  const [submittedValues, setSubmittedValues] =
+    React.useState<ContactFormValues | null>(null);
+
+  const form = useForm<ContactFormValues>({
+    resolver: contactResolver,
+    defaultValues: {
+      name: "",
+      email: "",
+      message: "",
+    },
+  });
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = form;
+
+  const onSubmit = (values: ContactFormValues) => {
+    setSubmittedValues(values);
+    reset();
+  };
+
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20"
+    >
+      <BlurFade>
+        <div className="mb-8 space-y-2">
+          <h2
+            id="contact-heading"
+            className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+          >
+            {t.sectionTitle}
+          </h2>
+          <p className="max-w-2xl text-sm text-muted-foreground sm:text-base">
+            {t.sectionSubtitle}
+          </p>
+        </div>
+      </BlurFade>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <BlurFade delay={0.05} className="lg:col-span-7">
+          <Card className="border-border/80 bg-card/90">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold">
+                {t.sectionTitle}
+              </CardTitle>
+              <CardDescription>{t.sectionSubtitle}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                noValidate
+                className="space-y-4"
+              >
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-sm font-medium text-foreground"
+                  >
+                    {t.nameLabel}
+                  </label>
+                  <Input
+                    id="contact-name"
+                    type="text"
+                    placeholder={t.namePlaceholder}
+                    aria-invalid={Boolean(errors.name)}
+                    {...register("name")}
+                  />
+                  {errors.name && (
+                    <p
+                      role="alert"
+                      className="text-xs font-medium text-destructive"
+                    >
+                      {errors.name.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-sm font-medium text-foreground"
+                  >
+                    {t.emailLabel}
+                  </label>
+                  <Input
+                    id="contact-email"
+                    type="email"
+                    placeholder={t.emailPlaceholder}
+                    aria-invalid={Boolean(errors.email)}
+                    {...register("email")}
+                  />
+                  {errors.email && (
+                    <p
+                      role="alert"
+                      className="text-xs font-medium text-destructive"
+                    >
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-sm font-medium text-foreground"
+                  >
+                    {t.messageLabel}
+                  </label>
+                  <Textarea
+                    id="contact-message"
+                    rows={4}
+                    placeholder={t.messagePlaceholder}
+                    aria-invalid={Boolean(errors.message)}
+                    {...register("message")}
+                  />
+                  {errors.message && (
+                    <p
+                      role="alert"
+                      className="text-xs font-medium text-destructive"
+                    >
+                      {errors.message.message}
+                    </p>
+                  )}
+                </div>
+
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full gap-2 sm:w-auto"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  {t.submitLabel}
+                </Button>
+
+                {submittedValues && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-800 dark:text-emerald-200 sm:text-sm"
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-1">
+                      <p className="font-medium">{t.successMessage}</p>
+                      <p className="font-mono text-xs opacity-80">
+                        {submittedValues.name} &lt;{submittedValues.email}&gt;
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </form>
+            </CardContent>
+          </Card>
+        </BlurFade>
+
+        <BlurFade delay={0.12} className="lg:col-span-5">
+          <Card className="h-full border-border/80 bg-card/90">
+            <CardHeader>
+              <CardTitle className="text-lg font-semibold">
+                {t.directLinksTitle}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {DIRECT_LINKS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    className="flex items-center gap-3 rounded-lg border border-border/70 bg-background/60 p-3 transition-colors hover:border-emerald-500/40 hover:bg-accent/40"
+                  >
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-emerald-500/20 bg-emerald-500/10 text-primary">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-medium text-muted-foreground">
+                        {item.label}
+                      </p>
+                      <p className="truncate font-mono text-xs font-medium text-foreground sm:text-sm">
+                        {item.value}
+                      </p>
+                    </div>
+                  </a>
+                );
+              })}
+            </CardContent>
+          </Card>
+        </BlurFade>
+      </div>
+    </section>
+  );
+}
