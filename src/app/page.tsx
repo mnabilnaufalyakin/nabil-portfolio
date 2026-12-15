@@ -9,10 +9,16 @@ import { ProjectsSection } from "@/components/projects-section";
 import { CertificatesSection } from "@/components/certificates-section";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
+import { BackgroundBeams } from "@/components/ui/background-beams";
 
 export default function HomePage() {
   const { locale } = useLanguage();
   const [fading, setFading] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setFading(true);
@@ -24,22 +30,31 @@ export default function HomePage() {
   }, [locale]);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip">
-      <Navbar />
-
-      <main
-        className={`transition-opacity duration-200 ease-out ${
-          fading ? "opacity-60" : "opacity-100"
-        }`}
+    <div className="relative min-h-screen w-full max-w-full overflow-x-clip">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       >
-        <Hero />
-        <BentoAbout />
-        <ProjectsSection />
-        <CertificatesSection />
-        <ContactSection />
-      </main>
+        {mounted && <BackgroundBeams className="opacity-40" />}
+      </div>
 
-      <Footer />
+      <div className="relative z-10">
+        <Navbar />
+
+        <main
+          className={`transition-opacity duration-200 ease-out ${
+            fading ? "opacity-60" : "opacity-100"
+          }`}
+        >
+          <Hero />
+          <BentoAbout />
+          <ProjectsSection />
+          <CertificatesSection />
+          <ContactSection />
+        </main>
+
+        <Footer />
+      </div>
     </div>
   );
 }
