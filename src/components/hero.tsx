@@ -17,33 +17,33 @@ export function Hero() {
       className="mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24"
     >
       <BlurFade inView={false} delay={0.05}>
-        <EmeraldFrame>
-          <div className="max-w-3xl space-y-6">
+        <EmeraldFrame className="px-5 sm:px-8">
+          <div className="max-w-3xl">
             <Badge
               variant="secondary"
-              className="gap-1.5 border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300"
+              className="mb-4 gap-1.5 border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               {t.badge}
             </Badge>
 
-            <div className="space-y-2.5">
+            <div>
               <h1
                 id="hero-heading"
-                className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl"
+                className="mb-2 text-[2rem] sm:text-5xl md:text-6xl font-semibold leading-[1.1] tracking-tight text-balance text-foreground"
               >
                 {t.name}
               </h1>
-              <p className="font-mono text-base font-medium text-primary sm:text-lg">
+              <p className="mb-4 text-base sm:text-lg text-zinc-300 tracking-normal">
                 {t.role}
               </p>
             </div>
 
-            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mb-7 text-[15px] sm:text-base leading-relaxed text-zinc-400 max-w-[34ch] sm:max-w-[52ch] text-pretty">
               {t.tagline}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="gap-2">
                 <a href="#projects">
                   {t.primaryCta}

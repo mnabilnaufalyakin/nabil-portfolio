@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 
+import { AUTHOR, ROLE, SITE_URL } from "@/lib/site";
+
 export const viewport: Viewport = {
   width: "device-width",
   themeColor: "#0a0a0a",
+  colorScheme: "dark",
   initialScale: 1,
   maximumScale: 1, // opsional: aktifkan hanya jika ingin mengunci pinch-zoom sepenuhnya
 };
@@ -20,10 +23,33 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+const title = `${AUTHOR} | ${ROLE}`;
+const description =
+  "Portofolio Muhammad Nabil Naufal Yakin, AI-Augmented Web Developer. Jelajahi proyek web, keahlian, dan sertifikat saya, atau hubungi saya untuk berkolaborasi.";
+
 export const metadata: Metadata = {
-  title: "Muhammad Nabil Naufal Yakin | AI-Augmented Web Developer",
-  description:
-    "Minimalist bilingual portfolio built with Next.js, TypeScript, and Tailwind CSS.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s | ${AUTHOR}` },
+  description,
+  applicationName: "Nabil Portfolio",
+  authors: [{ name: AUTHOR, url: SITE_URL }],
+  keywords: [AUTHOR, ROLE, "portofolio web", "Next.js", "React", "TypeScript"],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Nabil Portfolio",
+    title,
+    description,
+    locale: "id_ID",
+    alternateLocale: ["en_US"],
+  },
+  twitter: { card: "summary_large_image", title, description },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
 };
 
 export default function RootLayout({

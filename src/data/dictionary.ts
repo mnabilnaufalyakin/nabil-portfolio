@@ -67,19 +67,19 @@ export const dictionary: Record<Locale, DictionaryContent> = {
   id: {
     nav: {
       about: "Tentang",
-      projects: "Projek",
+      projects: "Proyek",
       certificates: "Sertifikat",
       contact: "Kontak",
       themeToLight: "Mode Terang",
       themeToDark: "Mode Gelap",
     },
     hero: {
-      badge: "AI-Augmented Web Developer",
+      badge: "Tersedia untuk proyek web",
       name: "Muhammad Nabil Naufal Yakin",
       role: "AI-Augmented Web Developer",
       tagline:
-        "Membangun aplikasi web modern yang cepat, terstruktur, dan skalabel—menggabungkan pemikiran analitis dengan AI-assisted workflow untuk menghasilkan produk digital berkualitas tinggi.",
-      primaryCta: "Lihat Projek",
+        "Saya membangun aplikasi web yang cepat, rapi, dan mudah dikembangkan. Berpikir analitis, dibantu AI workflow, untuk hasil yang berkualitas.",
+      primaryCta: "Lihat Proyek",
       secondaryCta: "Hubungi Saya",
     },
     about: {
@@ -107,7 +107,7 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       ],
     },
     projects: {
-      sectionTitle: "Projek Web",
+      sectionTitle: "Proyek Web",
       sectionSubtitle:
         "Beberapa studi kasus dan aplikasi web yang dibangun dengan fokus pada struktur, kecepatan, dan pengalaman pengguna.",
       liveDemoLabel: "Live Demo",
@@ -125,13 +125,13 @@ export const dictionary: Record<Locale, DictionaryContent> = {
     contact: {
       sectionTitle: "Kontak",
       sectionSubtitle:
-        "Tertarik berdiskusi soal projek web, kolaborasi teknis, atau peluang kerja? Kirimkan pesan melalui form berikut.",
+        "Tertarik berdiskusi soal proyek web, kolaborasi teknis, atau peluang kerja? Kirimkan pesan melalui form berikut.",
       nameLabel: "Nama",
       namePlaceholder: "Nama lengkap Anda",
       emailLabel: "Email",
       emailPlaceholder: "nama@email.com",
       messageLabel: "Pesan",
-      messagePlaceholder: "Ceritakan kebutuhan projek atau topik diskusi Anda...",
+      messagePlaceholder: "Ceritakan kebutuhan proyek atau topik diskusi Anda...",
       submitLabel: "Kirim Pesan",
       successMessage:
         "Pesan tervalidasi. Hubungkan handler pengiriman email/API atau gunakan tautan kontak langsung di samping.",
@@ -152,11 +152,11 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       themeToDark: "Dark Mode",
     },
     hero: {
-      badge: "AI-Augmented Web Developer",
+      badge: "Open to web projects",
       name: "Muhammad Nabil Naufal Yakin",
       role: "AI-Augmented Web Developer",
       tagline:
-        "Building fast, structured, and scalable modern web applications—combining analytical problem-solving with AI-assisted workflows to deliver high-quality digital products.",
+        "I build fast, well-structured web apps that scale. Analytical thinking plus an AI-assisted workflow for high-quality results.",
       primaryCta: "View Projects",
       secondaryCta: "Contact Me",
     },
