@@ -65,6 +65,7 @@ export async function POST(request: Request) {
   const from = process.env.CONTACT_FROM_EMAIL?.trim() || "Portfolio Contact <onboarding@resend.dev>";
   if (!key || !to) return failure(503);
 
+  const name = data.name.replace(/[\r\n]+/g, " ");
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -73,8 +74,8 @@ export async function POST(request: Request) {
         from,
         to: [to],
         reply_to: data.email,
-        subject: `Portfolio: ${data.name.replace(/[\r\n]+/g, " ")}`,
-        text: `${data.name} <${data.email}>\n\n${data.message}`,
+        subject: `Portfolio: ${name}`,
+        text: `Nama: ${name}\nEmail: ${data.email}\n\nPesan:\n${data.message}`,
       }),
       signal: AbortSignal.timeout(10000),
     });

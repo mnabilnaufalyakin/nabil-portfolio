@@ -3,11 +3,10 @@
 import * as React from "react";
 import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
 import { useForm, type Resolver } from "react-hook-form";
-import { CheckCircle2, Briefcase, Code2, Mail, Send } from "lucide-react";
+import { CheckCircle2, Briefcase, Code2, Mail, Send, X } from "lucide-react";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -68,8 +67,7 @@ const DIRECT_LINKS = [
 export function ContactSection() {
   const { locale } = useLanguage();
   const t = dictionary[locale].contact;
-  const [submittedValues, setSubmittedValues] =
-    React.useState<ContactFormValues | null>(null);
+  const [sentEmail, setSentEmail] = React.useState<string | null>(null);
 
   const form = useForm<ContactFormValues>({
     resolver: contactResolver,
@@ -92,7 +90,7 @@ export function ContactSection() {
 
   const onSubmit = async (values: ContactFormValues) => {
     setFailed(false);
-    setSubmittedValues(null);
+    setSentEmail(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -104,7 +102,7 @@ export function ContactSection() {
         return;
       }
       reset();
-      setSubmittedValues(values);
+      setSentEmail(values.email);
     } catch {
       setFailed(true);
     }
@@ -135,13 +133,13 @@ export function ContactSection() {
           <Card className="border-border/80 bg-card/90">
             <CardHeader>
               <CardTitle className="text-lg font-semibold">
-                {t.sectionTitle}
+                {locale === "id" ? "Kirim Pesan" : "Send a Message"}
               </CardTitle>
-              <CardDescription>{t.sectionSubtitle}</CardDescription>
             </CardHeader>
             <CardContent>
               <form
                 onSubmit={handleSubmit(onSubmit)}
+                onChange={() => setSentEmail(null)}
                 noValidate
                 className="space-y-4"
               >
@@ -248,23 +246,36 @@ export function ContactSection() {
                   </p>
                 )}
 
-                {submittedValues && (
+                {sentEmail && (
                   <div
                     role="status"
-                    className="flex items-start gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-800 dark:text-emerald-200 sm:text-sm"
+                    aria-live="polite"
+                    className="flex items-start gap-2.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-3.5 text-xs text-emerald-800 dark:text-emerald-200 sm:text-sm"
                   >
                     <CheckCircle2
                       className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
                       aria-hidden="true"
                     />
-                    <div className="space-y-1">
+                    <div className="min-w-0 flex-1 space-y-1">
                       <p className="font-medium">
-                        {locale === "id" ? "Pesan berhasil dikirim." : "Message sent successfully."}
+                        {locale === "id" ? "Pesan berhasil dikirim" : "Message sent"}
                       </p>
-                      <p className="font-mono text-xs opacity-80">
-                        {submittedValues.name} &lt;{submittedValues.email}&gt;
+                      <p className="leading-relaxed [overflow-wrap:anywhere]">
+                        {locale === "id"
+                          ? "Terima kasih telah menghubungi. Balasan akan dikirim ke "
+                          : "Thank you for reaching out. I'll reply to "}
+                        <span className="font-medium">{sentEmail}</span>
+                        {locale === "id" ? " sesegera mungkin." : " as soon as possible."}
                       </p>
                     </div>
+                    <button
+                      type="button"
+                      aria-label={locale === "id" ? "Tutup notifikasi" : "Dismiss notification"}
+                      onClick={() => setSentEmail(null)}
+                      className="-mt-2 -mr-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-emerald-200/80 hover:text-emerald-100"
+                    >
+                      <X className="size-4" aria-hidden="true" />
+                    </button>
                   </div>
                 )}
               </form>
