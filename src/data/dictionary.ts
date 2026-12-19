@@ -57,6 +57,12 @@ export interface DictionaryContent {
     successMessage: string;
     directLinksTitle: string;
   };
+  privacy: {
+    title: string;
+    back: string;
+    updated: string;
+    sections: { heading: string; body: string }[];
+  };
   footer: {
     rights: string;
     builtWith: string;
@@ -137,6 +143,41 @@ export const dictionary: Record<Locale, DictionaryContent> = {
         "Pesan tervalidasi. Hubungkan handler pengiriman email/API atau gunakan tautan kontak langsung di samping.",
       directLinksTitle: "Tautan Langsung",
     },
+    privacy: {
+      title: "Kebijakan Privasi",
+      back: "Kembali ke beranda",
+      updated: "Terakhir diperbarui 19 Desember 2026",
+      sections: [
+        {
+          heading: "Data dari formulir kontak",
+          body: "Formulir meminta nama, alamat email, dan isi pesan Anda. Kolom tersembunyi (honeypot) membantu mendeteksi spam. Jika kolom ini terisi, sistem tidak mengirim pesan. Isi kolom tersebut tidak diteruskan lewat email.",
+        },
+        {
+          heading: "Penggunaan pesan dan pencegahan spam",
+          body: "Saya menggunakan data yang Anda kirim untuk membaca dan membalas pertanyaan. Aplikasi meneruskan pesan melalui Resend tanpa menyimpannya di database aplikasi sendiri.",
+        },
+        {
+          heading: "Pembatasan permintaan",
+          body: "Setiap instans server memproses alamat IP dari header x-forwarded-for dan waktu permintaan di memori untuk membatasi akses ke formulir hingga 5 permintaan per IP dalam 10 menit. Alamat IP dapat tetap berada di memori setelah periode itu sampai mekanisme pembatasan membersihkannya atau instans berhenti. Aplikasi tidak menyertakan alamat IP dalam isi email yang dikirim melalui Resend.",
+        },
+        {
+          heading: "Hosting dan pengiriman email",
+          body: "Vercel menghosting situs dan API serta menerima metadata permintaan HTTP sesuai kebijakannya. Resend mengirim nama, alamat email, dan isi pesan Anda ke kotak masuk penerima. Masa simpan log dan email mengikuti pengaturan dan kebijakan Vercel, Resend, dan penyedia kotak masuk masing-masing.",
+        },
+        {
+          heading: "Penyimpanan browser dan analitik",
+          body: "Pilihan bahasa ID/EN hanya tersimpan sementara di memori React selama halaman aktif dan kembali ke bahasa Indonesia saat dimuat ulang. Situs menggunakan tema gelap tetap melalui next-themes, yang mendukung penyimpanan preferensi di localStorage browser. Kode aplikasi tidak menyertakan Google Analytics, Meta Pixel, atau skrip pelacakan iklan.",
+        },
+        {
+          heading: "Tautan eksternal",
+          body: "Saat Anda membuka GitHub, LinkedIn, atau situs lain melalui tautan di sini, kebijakan privasi situs tujuan berlaku.",
+        },
+        {
+          heading: "Hak dan kontak",
+          body: "Anda dapat meminta perbaikan atau penghapusan pesan dan data yang telah Anda kirim. Silakan hubungi saya melalui email berikut.",
+        },
+      ],
+    },
     footer: {
       rights: "Muhammad Nabil Naufal Yakin. Seluruh hak cipta dilindungi.",
       builtWith: "Dibangun dengan Next.js, TypeScript & Tailwind CSS.",
@@ -214,6 +255,41 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       successMessage:
         "Message validated. Connect an email/API submission handler or reach out via the direct links beside.",
       directLinksTitle: "Direct Links",
+    },
+    privacy: {
+      title: "Privacy Policy",
+      back: "Back to home",
+      updated: "Last updated December 19, 2026",
+      sections: [
+        {
+          heading: "Contact form data",
+          body: "The form asks for your name, email address, and message. A hidden field (honeypot) helps detect spam. If it is filled in, the system skips delivery. Its contents are excluded from email.",
+        },
+        {
+          heading: "How I use your message",
+          body: "I use your details to read and respond to your inquiry. The application forwards your message through Resend without saving it in an application database.",
+        },
+        {
+          heading: "Request limits",
+          body: "Each server instance processes the IP address from the x-forwarded-for header and request times in memory to limit contact submissions to 5 requests per IP in 10 minutes. The IP address may remain in memory beyond that window until the limiter clears it or the instance stops. The application excludes your IP address from the email body sent through Resend.",
+        },
+        {
+          heading: "Hosting and email delivery",
+          body: "Vercel hosts the site and API and receives HTTP request metadata under its policies. Resend delivers your name, email address, and message to the recipient’s inbox. Log and email retention depend on the settings and policies of Vercel, Resend, and the mailbox provider.",
+        },
+        {
+          heading: "Browser storage and analytics",
+          body: "Your ID/EN language choice is held temporarily in React state while the page is active. Reloading resets the language to Indonesian. The site uses a fixed dark theme through next-themes, which supports storing preferences in browser localStorage. The application code includes no Google Analytics, Meta Pixel, or advertising trackers.",
+        },
+        {
+          heading: "External links",
+          body: "When you follow links to GitHub, LinkedIn, or other websites, their respective privacy policies apply.",
+        },
+        {
+          heading: "Your rights and contact",
+          body: "You can request correction or deletion of messages and personal details you have submitted. Please email me at the address below.",
+        },
+      ],
     },
     footer: {
       rights: "Muhammad Nabil Naufal Yakin. All rights reserved.",

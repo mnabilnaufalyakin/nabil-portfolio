@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Globe } from "lucide-react";
 import { useLanguage, type Locale } from "@/components/providers";
 import { dictionary } from "@/data/dictionary";
@@ -23,25 +24,25 @@ export function Navbar() {
   return (
     <header className="sticky top-0 pt-[env(safe-area-inset-top)] z-40 w-full border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a
-          href="#"
+        <Link
+          href="/#"
           className="py-3 select-none font-mono text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
         >
           nabil<span className="text-primary">.</span>dev
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary Navigation"
           className="hidden items-center gap-6 md:flex"
         >
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.href}
-              href={item.href}
+              href={`/${item.href}`}
               className="inline-flex min-h-11 min-w-11 items-center justify-center select-none text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {t[item.key]}
-            </a>
+            </Link>
           ))}
         </nav>
 
