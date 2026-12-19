@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLanguage } from "@/components/providers";
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
@@ -9,6 +9,34 @@ import { ProjectsSection } from "@/components/projects-section";
 import { CertificatesSection } from "@/components/certificates-section";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
+import { BackgroundBeams } from "@/components/ui/background-beams";
+
+const desktopQuery = "(min-width: 768px)";
+
+function subscribeDesktop(onChange: () => void) {
+  const media = window.matchMedia(desktopQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function DesktopBeams() {
+  const desktop = useSyncExternalStore(
+    subscribeDesktop,
+    () => window.matchMedia(desktopQuery).matches,
+    () => false,
+  );
+
+  if (!desktop) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+    >
+      <BackgroundBeams className="opacity-40" />
+    </div>
+  );
+}
 
 export default function HomePage() {
   const { locale } = useLanguage();
@@ -28,22 +56,25 @@ export default function HomePage() {
   }, [locale]);
 
   return (
-    <div className="min-h-dvh w-full max-w-full overflow-x-clip">
-      <Navbar />
+    <div className="relative min-h-dvh w-full max-w-full overflow-x-clip">
+      <DesktopBeams />
+      <div className="relative z-10">
+        <Navbar />
 
-      <main
-        className={`transition-opacity duration-200 ease-out ${
-          fading ? "opacity-60" : "opacity-100"
-        }`}
-      >
-        <Hero />
-        <BentoAbout />
-        <ProjectsSection />
-        <CertificatesSection />
-        <ContactSection />
-      </main>
+        <main
+          className={`transition-opacity duration-200 ease-out ${
+            fading ? "opacity-60" : "opacity-100"
+          }`}
+        >
+          <Hero />
+          <BentoAbout />
+          <ProjectsSection />
+          <CertificatesSection />
+          <ContactSection />
+        </main>
 
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 }

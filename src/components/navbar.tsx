@@ -1,9 +1,6 @@
 "use client";
 
-import { useMounted } from "./use-mounted";
-import { Moon, Sun, Globe } from "lucide-react";
-import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
+import { Globe } from "lucide-react";
 import { useLanguage, type Locale } from "@/components/providers";
 import { dictionary } from "@/data/dictionary";
 import { cn } from "@/lib/utils";
@@ -17,18 +14,10 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const { locale, setLocale } = useLanguage();
-  const { resolvedTheme, setTheme, forcedTheme } = useTheme();
-  const mounted = useMounted();
-
   const t = dictionary[locale].nav;
-  const isDark = mounted && (forcedTheme ?? resolvedTheme) === "dark";
 
   const handleLocaleChange = (next: Locale) => {
     setLocale(next);
-  };
-
-  const handleToggleTheme = () => {
-    setTheme(isDark ? "light" : "dark");
   };
 
   return (
@@ -82,27 +71,6 @@ export function Navbar() {
               </button>
             ))}
           </div>
-
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            disabled={!!forcedTheme}
-            onClick={handleToggleTheme}
-            aria-label={isDark ? t.themeToLight : t.themeToDark}
-            title={isDark ? t.themeToLight : t.themeToDark}
-            className="h-8 w-8 shrink-0 rounded-lg transition-colors duration-150 ease-out"
-          >
-            {mounted ? (
-              isDark ? (
-                <Sun className="h-4 w-4 text-emerald-400" />
-              ) : (
-                <Moon className="h-4 w-4 text-emerald-700" />
-              )
-            ) : (
-              <Sun className="h-4 w-4 opacity-50" />
-            )}
-          </Button>
         </div>
       </div>
     </header>
