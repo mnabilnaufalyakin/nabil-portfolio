@@ -28,6 +28,9 @@ const description =
   "Portofolio Muhammad Nabil Naufal Yakin, AI-Augmented Web Developer. Jelajahi proyek web, keahlian, dan sertifikat saya, atau hubungi saya untuk berkolaborasi.";
 
 export const metadata: Metadata = {
+  verification: {
+    google: "VGHgEac0q469whDK7tZTPMuCeTMmXOMD-yI4ZathMl4",
+  },
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: `%s | ${AUTHOR}` },
   description,
