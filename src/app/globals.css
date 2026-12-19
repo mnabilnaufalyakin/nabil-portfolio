@@ -118,6 +118,12 @@
 }
 
 @layer base {
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
   * {
     @apply border-border outline-ring/50;
   }
@@ -126,12 +132,16 @@
   }
   html {
     @apply font-sans;
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 }
 html,
 body {
   max-width: 100%;
   overflow-x: clip;
+  overscroll-behavior-x: none;
   transition: background-color 150ms ease, color 150ms ease;
 }
 

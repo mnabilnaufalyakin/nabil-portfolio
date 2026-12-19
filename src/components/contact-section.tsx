@@ -153,6 +153,7 @@ export function ContactSection() {
                   </label>
                   <Input
                     id="contact-name"
+                    className="max-md:min-h-11"
                     type="text"
                     placeholder={t.namePlaceholder}
                     aria-invalid={Boolean(errors.name)}
@@ -177,6 +178,7 @@ export function ContactSection() {
                   </label>
                   <Input
                     id="contact-email"
+                    className="max-md:min-h-11"
                     type="email"
                     placeholder={t.emailPlaceholder}
                     aria-invalid={Boolean(errors.email)}
@@ -219,7 +221,7 @@ export function ContactSection() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full gap-2 sm:w-auto"
+                  className="w-full max-md:min-h-11 gap-2 sm:w-auto"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   {t.submitLabel}
@@ -265,7 +267,7 @@ export function ContactSection() {
                     rel={item.external ? "noopener noreferrer" : undefined}
                     className="flex items-center gap-3 rounded-lg border border-border/70 bg-background/60 p-3 transition-colors hover:border-emerald-500/40 hover:bg-accent/40"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-emerald-500/20 bg-emerald-500/10 text-primary">
+                    <div className="flex h-9 w-9 select-none shrink-0 items-center justify-center rounded-md border border-emerald-500/20 bg-emerald-500/10 text-primary">
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">

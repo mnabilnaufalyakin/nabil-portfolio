@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 export const viewport: Viewport = {
   width: "device-width",
+  themeColor: "#0a0a0a",
   initialScale: 1,
   maximumScale: 1, // opsional: aktifkan hanya jika ingin mengunci pinch-zoom sepenuhnya
 };

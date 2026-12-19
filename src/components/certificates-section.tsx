@@ -100,7 +100,7 @@ export function CertificatesSection() {
                 onClick={() => setSelectedCert(cert)}
                 onMouseMove={(e) => handleMouseMove(e, cert.id)}
                 onMouseLeave={() => setSpotlight({ id: null, x: 0, y: 0 })}
-                className="relative group cursor-pointer rounded-xl border border-border bg-card overflow-hidden transition-all duration-300 hover:border-foreground/25 hover:shadow-md flex flex-col justify-between"
+                className="relative group select-none cursor-pointer rounded-xl border border-border bg-card overflow-hidden transition-all duration-300 hover:border-foreground/25 hover:shadow-md flex flex-col justify-between"
               >
                 <div
                   aria-hidden="true"
@@ -145,7 +145,7 @@ export function CertificatesSection() {
                   <Button
                     type="button"
                     variant="outline"
-                    className="w-full gap-2"
+                    className="w-full max-md:min-h-11 gap-2"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSelectedCert(cert);
@@ -213,7 +213,7 @@ export function CertificatesSection() {
                     type="button"
                     variant="outline"
                     size="sm"
-                    className="gap-1.5"
+                    className="max-md:min-h-11 gap-1.5"
                     onClick={() => handleOpenFullSize(selectedCert)}
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
@@ -222,6 +222,7 @@ export function CertificatesSection() {
                   <Button
                     type="button"
                     variant="secondary"
+                    className="max-md:min-h-11"
                     size="sm"
                     onClick={() => setSelectedCert(null)}
                   >
@@ -259,7 +260,7 @@ export function CertificatesSection() {
               e.stopPropagation();
               setFullSizeCert(null);
             }}
-            className="fixed top-4 right-4 z-[110] inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-zinc-900 text-white shadow-lg transition hover:bg-zinc-800 cursor-pointer"
+            className="fixed max-md:after:absolute max-md:after:-inset-[3px] select-none top-4 right-4 z-[110] inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-zinc-900 text-white shadow-lg transition hover:bg-zinc-800 cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
