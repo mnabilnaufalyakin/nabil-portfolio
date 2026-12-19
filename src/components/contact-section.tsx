@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { z } from "zod";
+import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
 import { useForm, type Resolver } from "react-hook-form";
 import { CheckCircle2, Briefcase, Code2, Mail, Send } from "lucide-react";
 import {
@@ -17,26 +17,6 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/providers";
 import { dictionary } from "@/data/dictionary";
 import { BlurFade } from "@/components/motion-primitives";
-
-const contactSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .max(100, "Nama / Name max. 100 karakter / characters")
-    .min(2, "Nama / Name must be at least 2 characters"),
-  email: z
-    .string()
-    .trim()
-    .max(254, "Email max. 254 karakter / characters")
-    .email("Masukkan alamat email yang valid / Enter a valid email"),
-  message: z
-    .string()
-    .trim()
-    .max(2000, "Pesan / Message max. 2000 karakter / characters")
-    .min(10, "Pesan / Message must be at least 10 characters"),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
 
 const contactResolver: Resolver<ContactFormValues> = async (values) => {
   const parsed = contactSchema.safeParse(values);
@@ -97,6 +77,7 @@ export function ContactSection() {
       name: "",
       email: "",
       message: "",
+      website: "",
     },
   });
 
@@ -107,9 +88,26 @@ export function ContactSection() {
     formState: { errors, isSubmitting },
   } = form;
 
-  const onSubmit = (values: ContactFormValues) => {
-    setSubmittedValues(values);
-    reset();
+  const [failed, setFailed] = React.useState(false);
+
+  const onSubmit = async (values: ContactFormValues) => {
+    setFailed(false);
+    setSubmittedValues(null);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) {
+        setFailed(true);
+        return;
+      }
+      reset();
+      setSubmittedValues(values);
+    } catch {
+      setFailed(true);
+    }
   };
 
   return (
@@ -221,6 +219,15 @@ export function ContactSection() {
                   )}
                 </div>
 
+                <input
+                  type="text"
+                  className="sr-only"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  {...register("website")}
+                />
+
                 <Button
                   type="submit"
                   disabled={isSubmitting}
@@ -229,6 +236,17 @@ export function ContactSection() {
                   <Send className="h-4 w-4" aria-hidden="true" />
                   {t.submitLabel}
                 </Button>
+
+                {failed && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {locale === "id"
+                      ? "Pesan gagal dikirim. Coba lagi atau kirim email ke "
+                      : "Could not send your message. Try again or email "}
+                    <a href={DIRECT_LINKS[0].href} className="underline">
+                      {DIRECT_LINKS[0].value}
+                    </a>
+                  </p>
+                )}
 
                 {submittedValues && (
                   <div
@@ -240,7 +258,9 @@ export function ContactSection() {
                       aria-hidden="true"
                     />
                     <div className="space-y-1">
-                      <p className="font-medium">{t.successMessage}</p>
+                      <p className="font-medium">
+                        {locale === "id" ? "Pesan berhasil dikirim." : "Message sent successfully."}
+                      </p>
                       <p className="font-mono text-xs opacity-80">
                         {submittedValues.name} &lt;{submittedValues.email}&gt;
                       </p>
