@@ -7,7 +7,7 @@ export const viewport: Viewport = {
   themeColor: "#0a0a0a",
   colorScheme: "dark",
   initialScale: 1,
-  maximumScale: 1, // opsional: aktifkan hanya jika ingin mengunci pinch-zoom sepenuhnya
+  viewportFit: "cover",
 };
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";

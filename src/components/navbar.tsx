@@ -21,11 +21,11 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/70 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 pt-[env(safe-area-inset-top)] z-40 w-full border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <a
           href="#"
-          className="max-md:py-3 select-none font-mono text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
+          className="py-3 select-none font-mono text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
         >
           nabil<span className="text-primary">.</span>dev
         </a>
@@ -38,7 +38,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="select-none text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center select-none text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {t[item.key]}
             </a>
@@ -61,8 +61,8 @@ export function Navbar() {
                 type="button"
                 onClick={() => handleLocaleChange(lang)}
                 className={cn(
-                  lang === "id" ? "max-md:after:right-0" : "max-md:after:left-0",
-                  "max-md:relative max-md:after:absolute max-md:after:top-1/2 max-md:after:-translate-y-1/2 max-md:after:size-11 select-none shrink-0 whitespace-nowrap rounded-md px-2 py-1 font-mono text-xs font-medium uppercase transition-colors duration-150 ease-out",
+                  lang === "id" ? "after:right-0" : "after:left-0",
+                  "relative after:absolute after:top-1/2 after:-translate-y-1/2 after:size-11 select-none shrink-0 whitespace-nowrap rounded-md px-2 py-1 font-mono text-xs font-medium uppercase transition-colors duration-150 ease-out",
                   locale === lang
                     ? "bg-primary text-primary-foreground shadow-2xs"
                     : "text-muted-foreground hover:text-foreground"

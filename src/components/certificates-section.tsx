@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { Award, Calendar, Eye, Maximize2, X } from "lucide-react";
 import { certificatesData, type CertificateItem } from "@/data/certificates";
@@ -66,7 +66,8 @@ export function CertificatesSection() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [fullSizeCert]);
 
-  const handleMouseMove = (e: MouseEvent<HTMLElement>, id: string) => {
+  const handlePointerMove = (e: PointerEvent<HTMLElement>, id: string) => {
+    if (e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     setSpotlight({
       id,
@@ -98,9 +99,9 @@ export function CertificatesSection() {
               <article
                 key={cert.id}
                 onClick={() => setSelectedCert(cert)}
-                onMouseMove={(e) => handleMouseMove(e, cert.id)}
-                onMouseLeave={() => setSpotlight({ id: null, x: 0, y: 0 })}
-                className="relative group select-none cursor-pointer rounded-xl border border-border bg-card overflow-hidden transition-all duration-300 hover:border-foreground/25 hover:shadow-md flex flex-col justify-between"
+                onPointerMove={(e) => handlePointerMove(e, cert.id)}
+                onPointerLeave={() => setSpotlight({ id: null, x: 0, y: 0 })}
+                className="relative group touch-manipulation cursor-pointer active:opacity-80 rounded-xl border border-border bg-card overflow-hidden transition-all duration-300 hover:border-foreground/25 hover:shadow-md flex flex-col justify-between"
               >
                 <div
                   aria-hidden="true"
@@ -168,7 +169,7 @@ export function CertificatesSection() {
         }}
       >
         {selectedCert && (
-          <DialogContent className="max-w-xl sm:max-w-2xl md:max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-xl sm:max-w-2xl md:max-w-4xl w-[calc(100%-2rem-2*var(--safe-x))] max-h-[min(90dvh,100dvh-2*var(--safe-y))] overflow-y-auto overscroll-contain">
             <DialogHeader>
               <DialogTitle className="text-lg sm:text-xl leading-snug">
                 {selectedCert.title[locale]}
@@ -251,7 +252,7 @@ export function CertificatesSection() {
           aria-modal="true"
           aria-label={fullSizeCert.title[locale]}
           onClick={() => setFullSizeCert(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 overflow-hidden overscroll-contain px-[max(1rem,var(--safe-x))] py-[max(1rem,var(--safe-y))] sm:px-[max(2rem,var(--safe-x))] sm:py-[max(2rem,var(--safe-y))] backdrop-blur-sm"
         >
           <button
             type="button"
@@ -260,14 +261,14 @@ export function CertificatesSection() {
               e.stopPropagation();
               setFullSizeCert(null);
             }}
-            className="fixed max-md:after:absolute max-md:after:-inset-[3px] select-none top-4 right-4 z-[110] inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-zinc-900 text-white shadow-lg transition hover:bg-zinc-800 cursor-pointer"
+            className="fixed after:absolute after:-inset-[3px] select-none top-[calc(1rem+env(safe-area-inset-top))] right-[calc(1rem+env(safe-area-inset-right))] z-[110] inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-zinc-900 text-white shadow-lg transition hover:bg-zinc-800 cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative h-[85vh] w-full max-w-6xl"
+            className="relative h-[85dvh] max-h-full w-full max-w-6xl"
           >
             <Image
               src={fullSizeCert.image}

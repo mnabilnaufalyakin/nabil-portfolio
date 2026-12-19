@@ -58,7 +58,7 @@ const DIRECT_LINKS = [
   {
     label: "LinkedIn",
     value: "linkedin.com/in/muhammad-nabil-naufal-yakin",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/muhammad-nabil-naufal-yakin",
     icon: Briefcase,
     external: true,
   },
@@ -297,6 +297,11 @@ export function ContactSection() {
                   <a
                     key={item.label}
                     href={item.href}
+                    aria-label={item.external
+                      ? locale === "id"
+                        ? `Buka profil ${item.label} di tab baru`
+                        : `Open ${item.label} profile in a new tab`
+                      : undefined}
                     target={item.external ? "_blank" : undefined}
                     rel={item.external ? "noopener noreferrer" : undefined}
                     className="flex items-center gap-3 rounded-lg border border-border/70 bg-background/60 p-3 transition-colors hover:border-emerald-500/40 hover:bg-accent/40"
