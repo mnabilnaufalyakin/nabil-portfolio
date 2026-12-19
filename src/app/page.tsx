@@ -15,16 +15,20 @@ export default function HomePage() {
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
-    setFading(true);
+    const frame = requestAnimationFrame(() => setFading(true));
     const timer = setTimeout(() => {
+      cancelAnimationFrame(frame);
       setFading(false);
     }, 180);
 
-    return () => clearTimeout(timer);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
   }, [locale]);
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-clip">
+    <div className="min-h-dvh w-full max-w-full overflow-x-clip">
       <Navbar />
 
       <main

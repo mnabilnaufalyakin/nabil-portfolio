@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useMounted } from "./use-mounted";
 import { useLanguage } from "@/components/providers";
 import { dictionary } from "@/data/dictionary";
 import { Separator } from "@/components/ui/separator";
@@ -8,11 +8,8 @@ import { Separator } from "@/components/ui/separator";
 export function Footer() {
   const { locale } = useLanguage();
   const t = dictionary[locale].footer;
-  const [year, setYear] = React.useState<number>(2026);
-
-  React.useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const mounted = useMounted();
+  const year = mounted ? new Date().getFullYear() : 2026;
 
   return (
     <footer className="mx-auto max-w-5xl px-4 pt-6 pb-12 sm:px-6">

@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import { useMounted } from "./use-mounted";
 import { Moon, Sun, Globe } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
@@ -17,15 +17,11 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const { locale, setLocale } = useLanguage();
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const { resolvedTheme, setTheme, forcedTheme } = useTheme();
+  const mounted = useMounted();
 
   const t = dictionary[locale].nav;
-  const isDark = mounted && resolvedTheme === "dark";
+  const isDark = mounted && (forcedTheme ?? resolvedTheme) === "dark";
 
   const handleLocaleChange = (next: Locale) => {
     setLocale(next);
@@ -91,6 +87,7 @@ export function Navbar() {
             type="button"
             variant="outline"
             size="icon"
+            disabled={!!forcedTheme}
             onClick={handleToggleTheme}
             aria-label={isDark ? t.themeToLight : t.themeToDark}
             title={isDark ? t.themeToLight : t.themeToDark}
