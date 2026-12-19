@@ -29,7 +29,7 @@ const description =
 
 export const metadata: Metadata = {
   verification: {
-    google: "VGHgEac0q469whDK7tZTPMuCeTMmXOMD-yI4ZathMl4",
+    google: "0pCcVQnTbCCLBXGjAODjotsN8UMHfBc7u01G8dP2OQ4",
   },
   metadataBase: new URL(SITE_URL),
   title: { default: title, template: `%s | ${AUTHOR}` },
