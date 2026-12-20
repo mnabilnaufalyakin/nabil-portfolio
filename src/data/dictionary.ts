@@ -55,6 +55,9 @@ export interface DictionaryContent {
     messagePlaceholder: string;
     submitLabel: string;
     successMessage: string;
+    copyEmail: string;
+    emailCopied: string;
+    copyFailed: string;
     directLinksTitle: string;
   };
   privacy: {
@@ -141,6 +144,9 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       submitLabel: "Kirim Pesan",
       successMessage:
         "Pesan tervalidasi. Hubungkan handler pengiriman email/API atau gunakan tautan kontak langsung di samping.",
+      copyEmail: "Salin email",
+      emailCopied: "Email tersalin",
+      copyFailed: "Gagal menyalin. Pilih dan salin alamat email di atas secara manual.",
       directLinksTitle: "Tautan Langsung",
     },
     privacy: {
@@ -254,6 +260,9 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       submitLabel: "Send Message",
       successMessage:
         "Message validated. Connect an email/API submission handler or reach out via the direct links beside.",
+      copyEmail: "Copy email",
+      emailCopied: "Email copied",
+      copyFailed: "Could not copy. Select and copy the email address above manually.",
       directLinksTitle: "Direct Links",
     },
     privacy: {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { AUTHOR, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { useLanguage } from "@/components/providers";
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
@@ -10,6 +11,14 @@ import { CertificatesSection } from "@/components/certificates-section";
 import { ContactSection } from "@/components/contact-section";
 import { Footer } from "@/components/footer";
 import { BackgroundBeams } from "@/components/ui/background-beams";
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: AUTHOR,
+  url: SITE_URL,
+  sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
+};
 
 const desktopQuery = "(min-width: 768px)";
 
@@ -57,6 +66,12 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-dvh w-full max-w-full overflow-x-clip">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(person).replace(/</g, "\\u003c"),
+        }}
+      />
       <DesktopBeams />
       <div className="relative z-10">
         <Navbar />

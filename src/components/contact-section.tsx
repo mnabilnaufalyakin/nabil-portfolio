@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { SOCIAL_LINKS } from "@/lib/site";
 import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
 import { useForm, type Resolver } from "react-hook-form";
-import { CheckCircle2, Briefcase, Code2, Mail, Send, X } from "lucide-react";
+import { CheckCircle2, Briefcase, Code2, Copy, Mail, Send, X } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -51,18 +52,61 @@ const DIRECT_LINKS = [
   {
     label: "GitHub",
     value: "github.com/mnabilnaufalyakin",
-    href: "https://github.com/mnabilnaufalyakin",
+    href: SOCIAL_LINKS.github,
     icon: Code2,
     external: true,
   },
   {
     label: "LinkedIn",
     value: "linkedin.com/in/muhammad-nabil-naufal-yakin",
-    href: "https://www.linkedin.com/in/muhammad-nabil-naufal-yakin",
+    href: SOCIAL_LINKS.linkedin,
     icon: Briefcase,
     external: true,
   },
 ];
+
+function CopyEmailButton({ email }: { email: string }) {
+  const { locale } = useLanguage();
+  const t = dictionary[locale].contact;
+  const [status, setStatus] = React.useState<"idle" | "copied" | "failed">("idle");
+
+  React.useEffect(() => {
+    if (status !== "copied") return;
+    const timer = window.setTimeout(() => setStatus("idle"), 2000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("copied");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  const copied = status === "copied";
+  const Icon = copied ? CheckCircle2 : Copy;
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="outline"
+        aria-label={t.copyEmail}
+        onClick={copyEmail}
+        className="min-h-11 min-w-11 w-full gap-2 touch-manipulation active:opacity-80"
+      >
+        <Icon aria-hidden="true" className={copied ? "text-emerald-400" : undefined} />
+        {copied ? t.emailCopied : t.copyEmail}
+      </Button>
+      <div role="status" aria-live="polite" className="text-sm text-muted-foreground">
+        {copied && <span className="sr-only">{t.emailCopied}</span>}
+        {status === "failed" && <p className="pt-2">{t.copyFailed}</p>}
+      </div>
+    </>
+  );
+}
 
 export function ContactSection() {
   const { locale } = useLanguage();
@@ -293,7 +337,7 @@ export function ContactSection() {
             <CardContent className="space-y-3">
               {DIRECT_LINKS.map((item) => {
                 const Icon = item.icon;
-                return (
+                const link = (
                   <a
                     key={item.label}
                     href={item.href}
@@ -313,11 +357,23 @@ export function ContactSection() {
                       <p className="text-xs font-medium text-muted-foreground">
                         {item.label}
                       </p>
-                      <p className="truncate font-mono text-xs font-medium text-foreground sm:text-sm">
+                      <p className={`font-mono text-xs font-medium text-foreground sm:text-sm ${
+                        item.external ? "truncate" : "select-text [overflow-wrap:anywhere]"
+                      }`}>
                         {item.value}
                       </p>
                     </div>
                   </a>
+                );
+                if (item.external) return link;
+
+                return (
+                  <div key={item.label}>
+                    {link}
+                    <div className="mt-2">
+                      <CopyEmailButton email={item.value} />
+                    </div>
+                  </div>
                 );
               })}
             </CardContent>
