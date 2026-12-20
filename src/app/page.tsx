@@ -20,7 +20,7 @@ const person = {
   sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
 };
 
-const desktopQuery = "(min-width: 768px)";
+const desktopQuery = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 
 function subscribeDesktop(onChange: () => void) {
   const media = window.matchMedia(desktopQuery);
@@ -52,6 +52,7 @@ export default function HomePage() {
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const frame = requestAnimationFrame(() => setFading(true));
     const timer = setTimeout(() => {
       cancelAnimationFrame(frame);
@@ -77,8 +78,10 @@ export default function HomePage() {
         <Navbar />
 
         <main
-          className={`transition-opacity duration-200 ease-out ${
-            fading ? "opacity-60" : "opacity-100"
+          id="main-content"
+          tabIndex={-1}
+          className={`scroll-mt-20 transition-opacity duration-200 ease-out ${
+            fading ? "motion-safe:opacity-60" : "opacity-100"
           }`}
         >
           <Hero />

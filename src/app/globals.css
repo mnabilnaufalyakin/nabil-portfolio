@@ -172,3 +172,18 @@ body [class*="border-"] {
   transition-duration: 150ms;
   transition-timing-function: ease;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep server-rendered content visible before Motion hydrates. */
+  [data-blur-fade] {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useState, type PointerEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
+import { Dialog as DialogPrimitive } from "radix-ui";
 import Image from "next/image";
 import { Award, Calendar, Eye, Maximize2, X } from "lucide-react";
 import { certificatesData, type CertificateItem } from "@/data/certificates";
+import { usePrefersReducedMotion } from "@/components/motion-primitives";
 import { useLanguage } from "@/components/providers";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
+  DialogClose,
+  DialogOverlay,
+  DialogPortal,
+  DialogTrigger,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -44,8 +49,10 @@ const copy = {
 
 export function CertificatesSection() {
   const { locale } = useLanguage();
+  const [fullSize, setFullSize] = useState(false);
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
-  const [fullSizeCert, setFullSizeCert] = useState<CertificateItem | null>(null);
+  const reduced = usePrefersReducedMotion();
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   const [spotlight, setSpotlight] = useState<{
     id: string | null;
     x: number;
@@ -53,32 +60,14 @@ export function CertificatesSection() {
   }>({ id: null, x: 0, y: 0 });
   const t = copy[locale];
 
-  useEffect(() => {
-    if (!fullSizeCert) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setFullSizeCert(null);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [fullSizeCert]);
-
   const handlePointerMove = (e: PointerEvent<HTMLElement>, id: string) => {
-    if (e.pointerType !== "mouse") return;
+    if (reduced || e.pointerType !== "mouse") return;
     const rect = e.currentTarget.getBoundingClientRect();
     setSpotlight({
       id,
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
     });
-  };
-
-  const handleOpenFullSize = (cert: CertificateItem) => {
-    setSelectedCert(null);
-    setFullSizeCert(cert);
   };
 
   return (
@@ -93,12 +82,15 @@ export function CertificatesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {certificatesData.map((cert) => {
-            const isHovered = spotlight.id === cert.id;
+            const isHovered = !reduced && spotlight.id === cert.id;
 
             return (
               <article
                 key={cert.id}
-                onClick={() => setSelectedCert(cert)}
+                onClick={(event) => {
+                  triggerRef.current = event.currentTarget.querySelector("button");
+                  setSelectedCert(cert);
+                }}
                 onPointerMove={(e) => handlePointerMove(e, cert.id)}
                 onPointerLeave={() => setSpotlight({ id: null, x: 0, y: 0 })}
                 className="relative group touch-manipulation cursor-pointer active:opacity-80 rounded-xl border border-border bg-card overflow-hidden transition-all duration-300 hover:border-foreground/25 hover:shadow-md flex flex-col justify-between"
@@ -120,7 +112,7 @@ export function CertificatesSection() {
                       alt={cert.title[locale]}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
                     />
                   </div>
 
@@ -147,10 +139,7 @@ export function CertificatesSection() {
                     type="button"
                     variant="outline"
                     className="w-full max-md:min-h-11 gap-2"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedCert(cert);
-                    }}
+                    aria-haspopup="dialog"
                   >
                     <Eye className="h-4 w-4" />
                     {t.viewLabel}
@@ -165,11 +154,21 @@ export function CertificatesSection() {
       <Dialog
         open={Boolean(selectedCert)}
         onOpenChange={(open) => {
-          if (!open) setSelectedCert(null);
+          if (open) return;
+          // Only dismiss the top dialog, even while Radix is switching focus scopes.
+          if (fullSize) setFullSize(false);
+          else setSelectedCert(null);
         }}
       >
         {selectedCert && (
-          <DialogContent className="max-w-xl sm:max-w-2xl md:max-w-4xl w-[calc(100%-2rem-2*var(--safe-x))] max-h-[min(90dvh,100dvh-2*var(--safe-y))] overflow-y-auto overscroll-contain">
+          <DialogContent
+            closeLabel={t.closeLabel}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              triggerRef.current?.focus();
+            }}
+            className="max-w-xl sm:max-w-2xl md:max-w-4xl w-[calc(100%-2rem-2*var(--safe-x))] max-h-[min(90dvh,100dvh-2*var(--safe-y))] overflow-y-auto overscroll-contain"
+          >
             <DialogHeader>
               <DialogTitle className="text-lg sm:text-xl leading-snug">
                 {selectedCert.title[locale]}
@@ -210,16 +209,11 @@ export function CertificatesSection() {
                 </div>
 
                 <div className="flex flex-wrap gap-2 pt-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="max-md:min-h-11 gap-1.5"
-                    onClick={() => handleOpenFullSize(selectedCert)}
-                  >
-                    <Maximize2 className="h-3.5 w-3.5" />
-                    {t.openFullLabel}
-                  </Button>
+                  <FullSizeDialog
+                    cert={selectedCert}
+                    open={fullSize}
+                    setOpen={setFullSize}
+                  />
                   <Button
                     type="button"
                     variant="secondary"
@@ -232,55 +226,61 @@ export function CertificatesSection() {
                 </div>
               </div>
             </div>
-
-            <DialogFooter className="sr-only">
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => setSelectedCert(null)}
-              >
-                {t.closeLabel}
-              </Button>
-            </DialogFooter>
           </DialogContent>
         )}
       </Dialog>
+    </section>
+  );
+}
 
-      {fullSizeCert && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={fullSizeCert.title[locale]}
-          onClick={() => setFullSizeCert(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 overflow-hidden overscroll-contain px-[max(1rem,var(--safe-x))] py-[max(1rem,var(--safe-y))] sm:px-[max(2rem,var(--safe-x))] sm:py-[max(2rem,var(--safe-y))] backdrop-blur-sm"
+function FullSizeDialog({
+  cert,
+  open,
+  setOpen,
+}: {
+  cert: CertificateItem;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}) {
+  const { locale } = useLanguage();
+  const t = copy[locale];
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button type="button" variant="outline" size="sm" className="max-md:min-h-11 gap-1.5">
+          <Maximize2 className="h-3.5 w-3.5" />
+          {t.openFullLabel}
+        </Button>
+      </DialogTrigger>
+      <DialogPortal>
+        <DialogOverlay className="z-[100] bg-black/90 overscroll-contain supports-backdrop-filter:backdrop-blur-sm" />
+        <DialogPrimitive.Content
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setOpen(false);
+          }}
+          aria-describedby={undefined}
+          className="fixed inset-0 z-[101] flex items-center justify-center overflow-hidden overscroll-contain px-[max(1rem,var(--safe-x))] py-[max(1rem,var(--safe-y))] sm:px-[max(2rem,var(--safe-x))] sm:py-[max(2rem,var(--safe-y))]"
         >
-          <button
-            type="button"
+          <DialogTitle className="sr-only">{cert.title[locale]}</DialogTitle>
+          <DialogClose
             aria-label={t.closeFullLabel}
-            onClick={(e) => {
-              e.stopPropagation();
-              setFullSizeCert(null);
-            }}
             className="fixed after:absolute after:-inset-[3px] select-none top-[calc(1rem+env(safe-area-inset-top))] right-[calc(1rem+env(safe-area-inset-right))] z-[110] inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-zinc-900 text-white shadow-lg transition hover:bg-zinc-800 cursor-pointer"
           >
             <X className="h-5 w-5" />
-          </button>
-
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative h-[85dvh] max-h-full w-full max-w-6xl"
-          >
+          </DialogClose>
+          <div className="relative h-[85dvh] max-h-full w-full max-w-6xl">
             <Image
-              src={fullSizeCert.image}
-              alt={fullSizeCert.title[locale]}
+              src={cert.image}
+              alt={cert.title[locale]}
               fill
               sizes="100vw"
               className="object-contain"
               priority
             />
           </div>
-        </div>
-      )}
-    </section>
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    </Dialog>
   );
 }

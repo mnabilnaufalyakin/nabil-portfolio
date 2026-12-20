@@ -17,8 +17,8 @@ export function PrivacyContent() {
 
   return (
     <div lang={locale} className="min-h-dvh overflow-x-clip">
-      <Navbar />
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+      <Navbar mainId="privacy-main" />
+      <main id="privacy-main" tabIndex={-1} className="mx-auto max-w-3xl scroll-mt-20 px-4 py-8 sm:px-6 sm:py-12">
         <Button asChild variant="ghost" className="-ml-2 min-h-11 gap-2">
           <Link href="/">
             <ArrowLeft aria-hidden="true" />

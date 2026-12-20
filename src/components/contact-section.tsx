@@ -200,10 +200,12 @@ export function ContactSection() {
                     type="text"
                     placeholder={t.namePlaceholder}
                     aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "contact-name-error" : undefined}
                     {...register("name")}
                   />
                   {errors.name && (
                     <p
+                      id="contact-name-error"
                       role="alert"
                       className="text-xs font-medium text-destructive"
                     >
@@ -225,10 +227,12 @@ export function ContactSection() {
                     type="email"
                     placeholder={t.emailPlaceholder}
                     aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "contact-email-error" : undefined}
                     {...register("email")}
                   />
                   {errors.email && (
                     <p
+                      id="contact-email-error"
                       role="alert"
                       className="text-xs font-medium text-destructive"
                     >
@@ -249,10 +253,12 @@ export function ContactSection() {
                     rows={4}
                     placeholder={t.messagePlaceholder}
                     aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "contact-message-error" : undefined}
                     {...register("message")}
                   />
                   {errors.message && (
                     <p
+                      id="contact-message-error"
                       role="alert"
                       className="text-xs font-medium text-destructive"
                     >
@@ -267,6 +273,7 @@ export function ContactSection() {
                   tabIndex={-1}
                   autoComplete="off"
                   aria-hidden="true"
+                  inert
                   {...register("website")}
                 />
 

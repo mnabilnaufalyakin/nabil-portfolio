@@ -4,6 +4,22 @@ import * as React from "react";
 import { motion, type HTMLMotionProps } from "motion/react";
 import { cn } from "@/lib/utils";
 
+const reducedQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeMotion(onChange: () => void) {
+  const media = window.matchMedia(reducedQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+export function usePrefersReducedMotion() {
+  return React.useSyncExternalStore(
+    subscribeMotion,
+    () => window.matchMedia(reducedQuery).matches,
+    () => false,
+  );
+}
+
 interface BlurFadeProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode;
   delay?: number;
@@ -21,19 +37,22 @@ export function BlurFade({
   className,
   ...props
 }: BlurFadeProps) {
+  const reduced = usePrefersReducedMotion();
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, filter: "blur(4px)" }}
+      data-blur-fade=""
+      initial={reduced ? false : { opacity: 0, y: yOffset, filter: "blur(4px)" }}
       whileInView={
-        inView
+        inView && !reduced
           ? { opacity: 1, y: 0, filter: "blur(0px)" }
           : undefined
       }
-      animate={!inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
+      animate={reduced || !inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        duration,
-        delay,
+        duration: reduced ? 0 : duration,
+        delay: reduced ? 0 : delay,
         ease: [0.21, 0.47, 0.32, 0.98],
       }}
       className={cn(className)}
