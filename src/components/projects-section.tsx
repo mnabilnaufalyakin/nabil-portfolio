@@ -2,18 +2,12 @@
 
 import Image from "next/image";
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/providers";
 import { dictionary } from "@/data/dictionary";
-import { projectsData } from "@/data/projects";
+import { featuredProject as project } from "@/data/projects";
 import { BlurFade } from "@/components/motion-primitives";
 
 export function ProjectsSection() {
@@ -40,80 +34,61 @@ export function ProjectsSection() {
         </div>
       </BlurFade>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-  {projectsData.map((project, index) => (
-    <BlurFade key={project.id} delay={index * 0.08} className="h-full">
-      <Card className="flex h-full flex-col overflow-hidden border-border/80 bg-card/90 transition-colors hover:border-emerald-500/40">
-        <div className="relative aspect-16/10 w-full overflow-hidden border-b border-border/70 bg-muted">
-          {project.thumbnail ? (
+      <BlurFade>
+        <Card
+          id={project.id}
+          className="grid items-center gap-5 bg-card/90 p-4 sm:gap-8 sm:p-6 lg:grid-cols-[1.2fr_1fr]"
+        >
+          <div className="relative aspect-video overflow-hidden rounded-lg ring-1 ring-border">
             <Image
               src={project.thumbnail}
-              alt={project.title[locale]}
+              alt={project.alt[locale]}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-300 hover:scale-[1.02]"
+              sizes="(min-width: 1024px) 490px, (min-width: 640px) calc(100vw - 96px), calc(100vw - 64px)"
+              className="object-contain"
             />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 bg-muted/40 px-4 text-center">
-              <span className="rounded-full border border-border/80 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
-                {locale === "id" ? "Pratinjau Segera" : "Preview Coming Soon"}
-              </span>
-              <span className="line-clamp-1 text-xs font-medium text-foreground/70">
+          </div>
+
+          <div className="min-w-0 space-y-4">
+            <div className="space-y-2">
+              <p className="font-mono text-xs text-emerald-300">
+                {project.category[locale]}
+              </p>
+              <h3 className="text-xl font-semibold tracking-tight">
                 {project.title[locale]}
-              </span>
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {project.description[locale]}
+              </p>
             </div>
-          )}
-        </div>
-
-              <CardHeader className="space-y-2 pb-3">
-                <CardTitle className="text-lg font-semibold leading-snug">
-                  {project.title[locale]}
-                </CardTitle>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {project.description[locale]}
-                </p>
-              </CardHeader>
-
-              <CardContent className="mt-auto pt-0">
-                <div className="flex flex-wrap gap-1.5">
-                  {project.stack.map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="secondary"
-                      className="border border-border/70 bg-secondary/70 font-mono text-[11px] font-normal text-foreground"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-
-              <CardFooter className="flex items-center gap-2 border-t border-border/60 pt-4">
-                <Button asChild size="sm" className="flex-1 max-md:min-h-11 gap-1.5">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.liveDemoLabel}
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </Button>
-                <Button asChild variant="outline" size="sm" className="max-md:min-h-11 gap-1.5">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    {t.githubLabel}
-                  </a>
-                </Button>
-              </CardFooter>
-            </Card>
-          </BlurFade>
-        ))}
-      </div>
+            <div className="flex flex-wrap gap-1.5">
+              {project.stack.map((tech) => (
+                <Badge key={tech} variant="secondary" className="font-mono text-[11px] font-normal">
+                  {tech}
+                </Badge>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild className="min-h-11 min-w-11 flex-1 touch-manipulation active:opacity-80">
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {t.liveDemoLabel}
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="min-h-11 min-w-11 flex-1 touch-manipulation active:opacity-80"
+              >
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                  <FolderGit2 aria-hidden="true" />
+                  {t.githubLabel}
+                </a>
+              </Button>
+            </div>
+          </div>
+        </Card>
+      </BlurFade>
     </section>
   );
 }

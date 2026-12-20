@@ -116,9 +116,9 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       ],
     },
     projects: {
-      sectionTitle: "Proyek Web",
+      sectionTitle: "Proyek Unggulan",
       sectionSubtitle:
-        "Beberapa studi kasus dan aplikasi web yang dibangun dengan fokus pada struktur, kecepatan, dan pengalaman pengguna.",
+        "Portofolio dwibahasa Indonesia dan Inggris dengan navigasi ramah sentuh, halaman privasi, dan data terstruktur Person dalam format JSON-LD.",
       liveDemoLabel: "Live Demo",
       githubLabel: "GitHub",
     },
@@ -232,9 +232,9 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       ],
     },
     projects: {
-      sectionTitle: "Web Projects",
+      sectionTitle: "Featured Project",
       sectionSubtitle:
-        "Selected web builds and case studies focused on clean structure, speed, and usability.",
+        "A portfolio in Indonesian and English with touch-friendly navigation, a privacy page, and Person structured data in JSON-LD.",
       liveDemoLabel: "Live Demo",
       githubLabel: "GitHub",
     },
