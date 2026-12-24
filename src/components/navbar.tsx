@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Globe } from "lucide-react";
+import { useRef } from "react";
+import { Globe, Menu } from "lucide-react";
+import {
+  Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger,
+} from "@/components/ui/dialog";
 import { useLanguage, type Locale } from "@/components/providers";
 import { dictionary } from "@/data/dictionary";
 import { cn } from "@/lib/utils";
@@ -16,6 +20,8 @@ const NAV_ITEMS = [
 export function Navbar({ mainId = "main-content" }: { mainId?: string }) {
   const { locale, setLocale } = useLanguage();
   const t = dictionary[locale].nav;
+  const destination = useRef<string | null>(null);
+  const menuLabel = locale === "id" ? "Menu navigasi" : "Navigation menu";
 
   const handleLocaleChange = (next: Locale) => {
     setLocale(next);
@@ -80,6 +86,47 @@ export function Navbar({ mainId = "main-content" }: { mainId?: string }) {
               </button>
             ))}
           </div>
+          <Dialog>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                aria-label={menuLabel}
+                className="inline-flex size-11 items-center justify-center rounded-lg border border-border md:hidden"
+              >
+                <Menu size={20} aria-hidden="true" />
+              </button>
+            </DialogTrigger>
+            <DialogContent
+              aria-describedby={undefined}
+              closeLabel={locale === "id" ? "Tutup menu" : "Close menu"}
+              className="max-h-[80dvh] overflow-y-auto overscroll-contain"
+              onCloseAutoFocus={(event) => {
+                const hash = destination.current;
+                destination.current = null;
+                if (!hash) return;
+                const section = document.querySelector<HTMLElement>(hash);
+                if (section?.getClientRects().length) {
+                  event.preventDefault();
+                  section.focus({ preventScroll: true });
+                }
+              }}
+            >
+              <DialogTitle className="pr-10">{menuLabel}</DialogTitle>
+              <nav aria-label={menuLabel} className="grid gap-1">
+                {NAV_ITEMS.map(({ href, key }) => (
+                  <DialogClose key={href} asChild>
+                    <Link
+                      href={`/${href}`}
+                      onNavigate={() => { destination.current = href; }}
+                      className="flex min-h-11 select-none items-center rounded-md px-3 hover:bg-muted"
+                    >
+                      {t[key]}
+                    </Link>
+                  </DialogClose>
+                ))}
+              </nav>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
     </header>

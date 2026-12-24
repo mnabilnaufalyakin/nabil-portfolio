@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
-import { AUTHOR, ROLE, SITE_URL } from "@/lib/site";
+import { AUTHOR, PROFILE, ROLE, SITE_URL } from "@/lib/site";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -24,8 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const title = `${AUTHOR} | ${ROLE}`;
-const description =
-  "Portofolio Muhammad Nabil Naufal Yakin, AI-Augmented Web Developer. Jelajahi proyek web, keahlian, dan sertifikat saya, atau hubungi saya untuk berkolaborasi.";
+const description = `Portofolio ${AUTHOR}. ${PROFILE}`;
 
 export const metadata: Metadata = {
   verification: {

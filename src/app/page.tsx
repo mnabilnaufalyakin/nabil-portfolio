@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { AUTHOR, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
+import { AUTHOR, JOB_TITLE, PROFILE, SITE_URL, SOCIAL_LINKS } from "@/lib/site";
 import { useLanguage } from "@/components/providers";
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
@@ -16,6 +16,8 @@ const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: AUTHOR,
+  jobTitle: JOB_TITLE,
+  description: PROFILE,
   url: SITE_URL,
   sameAs: [SOCIAL_LINKS.linkedin, SOCIAL_LINKS.github],
 };

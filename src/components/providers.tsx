@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useMounted } from "@/components/use-mounted";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 export type Locale = "id" | "en";
@@ -12,8 +13,27 @@ interface LanguageContextValue {
 
 const LanguageContext = React.createContext<LanguageContextValue | null>(null);
 
+function storedLocale(): Locale {
+  try {
+    return localStorage.getItem("portfolio-language") === "en" ? "en" : "id";
+  } catch {
+    return "id";
+  }
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocale] = React.useState<Locale>("id");
+  const mounted = useMounted();
+  const [choice, setChoice] = React.useState<Locale>();
+  const locale = choice ?? (mounted ? storedLocale() : "id");
+
+  function setLocale(next: Locale) {
+    setChoice(next);
+    try {
+      localStorage.setItem("portfolio-language", next);
+    } catch {
+      // Keep the session choice when browser storage is blocked.
+    }
+  }
 
   React.useEffect(() => {
     document.documentElement.lang = locale;

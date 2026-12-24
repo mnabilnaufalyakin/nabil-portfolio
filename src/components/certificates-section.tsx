@@ -71,7 +71,7 @@ export function CertificatesSection() {
   };
 
   return (
-    <section id="certificates" className="py-16 scroll-mt-20">
+    <section id="certificates" tabIndex={-1} className="py-16 scroll-mt-20">
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 space-y-2">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
@@ -80,7 +80,7 @@ export function CertificatesSection() {
           <p className="text-muted-foreground max-w-2xl">{t.sectionSubtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {certificatesData.map((cert) => {
             const isHovered = !reduced && spotlight.id === cert.id;
 
@@ -111,8 +111,8 @@ export function CertificatesSection() {
                       src={cert.image}
                       alt={cert.title[locale]}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 480px"
+                      className="object-contain p-2 transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
                     />
                   </div>
 
@@ -124,7 +124,7 @@ export function CertificatesSection() {
                     <div className="space-y-1.5 text-sm text-muted-foreground">
                       <div className="flex items-center gap-2">
                         <Award className="h-4 w-4 shrink-0" />
-                        <span className="truncate">{cert.issuer[locale]}</span>
+                        <span className="min-w-0 break-words">{cert.issuer[locale]}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 shrink-0" />

@@ -15,6 +15,31 @@ interface ProjectItem {
   githubUrl: string;
 }
 
+export const portfolioStudy = {
+  id: [
+    ["Dari formulir ke API", "React Hook Form memakai skema Zod yang sama dengan server. POST /api/contact memeriksa Content-Type application/json, membatasi isi hingga 10 KB, lalu mengurai dan memvalidasi JSON."],
+    ["Menangani spam", "Server membatasi tiap IP hingga 5 permintaan per 10 menit. Penghitung berada di memori tiap instance serverless, jadi batasnya tidak berlaku global. Kolom jebakan (honeypot) memakai inert agar dilewati keyboard. Jika terisi, pesan tidak diteruskan."],
+    ["Pengiriman dan keamanan", "Sebelum mengirim teks biasa melalui Resend, server membersihkan karakter baris baru dari nama untuk subjek email. Header X-Frame-Options: DENY mencegah penyematan halaman dan nosniff membatasi penafsiran tipe konten."],
+    ["Akses dan tampilan", "useMounted menunda efek acak hingga hidrasi selesai. Skip link menuju konten utama, fokus keyboard tetap di dialog aktif, dan prefers-reduced-motion menonaktifkan efek gerak."],
+    ["SEO", "Setiap halaman memiliki URL kanonis. Open Graph menyediakan pratinjau tautan dan JSON-LD Person menghubungkan profil dengan GitHub dan LinkedIn."],
+  ],
+  en: [
+    ["From form to API", "React Hook Form shares a Zod schema with the server. POST /api/contact checks for Content-Type application/json, limits the body to 10 KB, then parses and validates JSON."],
+    ["Handling spam", "Each IP can make 5 requests per 10 minutes. Counters live in memory on each serverless instance, so the limit is not global. An inert honeypot stays out of keyboard navigation. Messages with a filled honeypot are not forwarded."],
+    ["Delivery and security", "The server strips line breaks from the name used in the subject before sending plain text through Resend. X-Frame-Options: DENY prevents embedding and nosniff limits content type guessing."],
+    ["Access and rendering", "useMounted delays random effects until hydration completes. A skip link leads to the main content, focus stays in the active dialog, and prefers-reduced-motion disables motion effects."],
+    ["SEO", "Each page has a canonical URL. Open Graph provides link previews and Person JSON-LD connects the profile to GitHub and LinkedIn."],
+  ],
+} as const;
+
+// Draft only: Konfigurasi Hotspot & Manajemen Voucher — MikroTik Winbox & Mikhmon
+// TODO sebelum publikasi: lengkapi dengan bukti praktik yang sebenarnya.
+// scope: ""
+// topologyDiagram: ""
+// actualIssue: ""
+// solutionAndVerification: ""
+// redactedImagePath: ""
+
 export const featuredProject: ProjectItem = {
   id: "nabil-portfolio",
   title: { id: "Portofolio Nabil", en: "Nabil Portfolio" },

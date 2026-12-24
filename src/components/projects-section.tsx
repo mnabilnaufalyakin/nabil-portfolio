@@ -2,21 +2,25 @@
 
 import Image from "next/image";
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
+import {
+  Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger,
+} from "@/components/ui/dialog";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/providers";
 import { dictionary } from "@/data/dictionary";
-import { featuredProject as project } from "@/data/projects";
+import { featuredProject as project, portfolioStudy } from "@/data/projects";
 import { BlurFade } from "@/components/motion-primitives";
 
 export function ProjectsSection() {
   const { locale } = useLanguage();
   const t = dictionary[locale].projects;
+  const study = locale === "id" ? "Studi kasus" : "Case study";
 
   return (
     <section
-      id="projects"
+      id="projects" tabIndex={-1}
       aria-labelledby="projects-heading"
       className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20"
     >
@@ -86,6 +90,33 @@ export function ProjectsSection() {
                 </a>
               </Button>
             </div>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="min-h-11 w-full">
+                  {study}
+                </Button>
+              </DialogTrigger>
+              <DialogContent
+                closeLabel={locale === "id" ? "Tutup studi kasus" : "Close case study"}
+                className="max-h-[80dvh] sm:max-w-xl"
+              >
+                <DialogTitle className="pr-10">{study}</DialogTitle>
+                <DialogDescription>{project.title[locale]}</DialogDescription>
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-label={study}
+                  className="max-h-[50dvh] space-y-4 overflow-y-auto overscroll-contain px-1 leading-relaxed"
+                >
+                  {portfolioStudy[locale].map(([title, text]) => (
+                    <div key={title}>
+                      <h3 className="font-semibold text-emerald-300">{title}</h3>
+                      <p className="text-muted-foreground">{text}</p>
+                    </div>
+                  ))}
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
         </Card>
       </BlurFade>

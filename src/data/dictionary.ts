@@ -1,3 +1,4 @@
+import { ROLE } from "@/lib/site";
 import type { Locale } from "@/components/providers";
 
 export interface DictionaryContent {
@@ -6,8 +7,6 @@ export interface DictionaryContent {
     projects: string;
     certificates: string;
     contact: string;
-    themeToLight: string;
-    themeToDark: string;
   };
   hero: {
     badge: string;
@@ -24,9 +23,9 @@ export interface DictionaryContent {
     profileBody: string;
     workflowTitle: string;
     workflowBody: string;
-    mbtiLabel: string;
-    mbtiValue: string;
-    mbtiSummary: string;
+    educationLabel: string;
+    educationValue: string;
+    educationSummary: string;
     stackTitle: string;
     stackItems: string[];
   };
@@ -79,32 +78,30 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       projects: "Proyek",
       certificates: "Sertifikat",
       contact: "Kontak",
-      themeToLight: "Mode Terang",
-      themeToDark: "Mode Gelap",
     },
     hero: {
-      badge: "Tersedia untuk proyek web",
+      badge: "Siswa SMK TKJ · Terbuka untuk Kolaborasi & Proyek Web",
       name: "Muhammad Nabil Naufal Yakin",
-      role: "AI-Augmented Web Developer",
+      role: ROLE,
       tagline:
-        "Saya membangun aplikasi web yang cepat, rapi, dan mudah dikembangkan. Berpikir analitis, dibantu AI workflow, untuk hasil yang berkualitas.",
+        "Siswa Teknik Komputer dan Jaringan di SMK Negeri Rengel Tuban yang membangun aplikasi web cepat, rapi, dan mudah dirawat—serta berpengalaman dalam konfigurasi hotspot dasar menggunakan MikroTik (Winbox & Mikhmon).",
       primaryCta: "Lihat Proyek",
       secondaryCta: "Hubungi Saya",
     },
     about: {
       sectionTitle: "Tentang Saya & Skill",
       sectionSubtitle:
-        "Pendekatan engineering yang terukur, bersih, dan dipercepat secara strategis dengan AI.",
+        "Saya belajar membangun aplikasi web dan mengelola hotspot di jurusan TKJ.",
       profileTitle: "Fokus Pengembangan",
       profileBody:
-        "Sebagai web developer, saya memadukan arsitektur kode yang rapi, perhatian pada detail, dan pemanfaatan AI secara terarah untuk mempercepat iterasi tanpa mengorbankan kualitas, keterbacaan, maupun performa aplikasi.",
+        "Di portofolio ini, saya belajar menghubungkan antarmuka dengan API, memvalidasi formulir, dan memastikan pengunjung bisa bernavigasi dengan keyboard maupun layar sentuh.",
       workflowTitle: "AI-Assisted Workflow",
       workflowBody:
         "AI digunakan untuk eksplorasi solusi, scaffolding cepat, dan peninjauan edge case—sementara keputusan arsitektur, validasi logika, dan standar kualitas tetap dikendalikan penuh.",
-      mbtiLabel: "MBTI & Gaya Kerja",
-      mbtiValue: "INTJ-T · Introvert",
-      mbtiSummary:
-        "Analitis, terstruktur, mandiri, dan fokus pada sistem jangka panjang serta akurasi implementasi.",
+      educationLabel: "Pendidikan & Fokus",
+      educationValue: "SMK Negeri Rengel Tuban — TKJ",
+      educationSummary:
+        "Berfokus pada pengembangan aplikasi web modern dan praktik dasar manajemen jaringan/hotspot menggunakan MikroTik standar (Winbox & Mikhmon). Berminat melanjutkan studi di bidang teknologi, komputasi, dan jaringan komputer.",
       stackTitle: "Tech Stack Utama",
       stackItems: [
         "Next.js (App Router)",
@@ -134,7 +131,7 @@ export const dictionary: Record<Locale, DictionaryContent> = {
     contact: {
       sectionTitle: "Kontak",
       sectionSubtitle:
-        "Tertarik berdiskusi soal proyek web, kolaborasi teknis, atau peluang kerja? Kirimkan pesan melalui form berikut.",
+        "Saya terbuka untuk kolaborasi akademik, diskusi teknis, dan proyek web. Silakan kirim pesan melalui formulir ini.",
       nameLabel: "Nama",
       namePlaceholder: "Nama lengkap Anda",
       emailLabel: "Email",
@@ -172,7 +169,7 @@ export const dictionary: Record<Locale, DictionaryContent> = {
         },
         {
           heading: "Penyimpanan browser dan analitik",
-          body: "Pilihan bahasa ID/EN hanya tersimpan sementara di memori React selama halaman aktif dan kembali ke bahasa Indonesia saat dimuat ulang. Situs menggunakan tema gelap tetap melalui next-themes, yang mendukung penyimpanan preferensi di localStorage browser. Kode aplikasi tidak menyertakan Google Analytics, Meta Pixel, atau skrip pelacakan iklan.",
+          body: "Jika penyimpanan browser tersedia, pilihan bahasa ID/EN disimpan di localStorage hingga Anda mengubah pilihan atau menghapus data situs. Situs menggunakan tema gelap tetap melalui next-themes, yang mendukung penyimpanan preferensi di localStorage browser. Kode aplikasi tidak menyertakan Google Analytics, Meta Pixel, atau skrip pelacakan iklan.",
         },
         {
           heading: "Tautan eksternal",
@@ -195,32 +192,30 @@ export const dictionary: Record<Locale, DictionaryContent> = {
       projects: "Projects",
       certificates: "Certificates",
       contact: "Contact",
-      themeToLight: "Light Mode",
-      themeToDark: "Dark Mode",
     },
     hero: {
-      badge: "Open to web projects",
+      badge: "TKJ Vocational Student · Open to Collaboration & Web Projects",
       name: "Muhammad Nabil Naufal Yakin",
-      role: "AI-Augmented Web Developer",
+      role: "Web Developer · TKJ Vocational Student",
       tagline:
-        "I build fast, well-structured web apps that scale. Analytical thinking plus an AI-assisted workflow for high-quality results.",
+        "Computer and Network Engineering student at SMK Negeri Rengel Tuban building fast, clean, and maintainable web applications, with hands-on practice in basic hotspot management using MikroTik (Winbox & Mikhmon).",
       primaryCta: "View Projects",
       secondaryCta: "Contact Me",
     },
     about: {
       sectionTitle: "About & Skills",
       sectionSubtitle:
-        "A structured, clean engineering mindset strategically accelerated with AI.",
+        "My TKJ studies combine web development with hands-on hotspot management.",
       profileTitle: "Development Focus",
       profileBody:
-        "As a web developer, I pair maintainable architecture and attention to detail with disciplined AI assistance to ship faster without compromising code quality, clarity, or performance.",
+        "Building this portfolio taught me to connect a user interface to an API, validate forms, and support both keyboard and touch navigation.",
       workflowTitle: "AI-Assisted Workflow",
       workflowBody:
         "AI accelerates exploration, scaffolding, and edge-case checks—while architectural trade-offs, logic verification, and production standards remain firmly human-led.",
-      mbtiLabel: "MBTI & Working Style",
-      mbtiValue: "INTJ-T · Introvert",
-      mbtiSummary:
-        "Analytical, structured, self-directed, and focused on long-term systems and execution precision.",
+      educationLabel: "Education & Focus",
+      educationValue: "SMK Negeri Rengel Tuban — TKJ",
+      educationSummary:
+        "Focusing on modern web development alongside basic networking and hotspot management using standard MikroTik tools (Winbox & Mikhmon). Aiming to pursue further studies in computing and computer networking.",
       stackTitle: "Core Tech Stack",
       stackItems: [
         "Next.js (App Router)",
@@ -250,7 +245,7 @@ export const dictionary: Record<Locale, DictionaryContent> = {
     contact: {
       sectionTitle: "Contact",
       sectionSubtitle:
-        "Interested in a web project, technical collaboration, or role opportunity? Send a message using the form below.",
+        "I’m open to academic collaboration, technical discussions, and web projects. Send me a message below.",
       nameLabel: "Name",
       namePlaceholder: "Your full name",
       emailLabel: "Email",
@@ -288,7 +283,7 @@ export const dictionary: Record<Locale, DictionaryContent> = {
         },
         {
           heading: "Browser storage and analytics",
-          body: "Your ID/EN language choice is held temporarily in React state while the page is active. Reloading resets the language to Indonesian. The site uses a fixed dark theme through next-themes, which supports storing preferences in browser localStorage. The application code includes no Google Analytics, Meta Pixel, or advertising trackers.",
+          body: "When browser storage is available, your ID/EN choice is saved in localStorage until you change it or clear site data. The site uses a fixed dark theme through next-themes, which supports storing preferences in browser localStorage. The application code includes no Google Analytics, Meta Pixel, or advertising trackers.",
         },
         {
           heading: "External links",

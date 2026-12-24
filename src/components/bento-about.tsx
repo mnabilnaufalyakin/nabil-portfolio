@@ -1,6 +1,6 @@
 "use client";
 
-import { Brain, Cpu, Layers, Compass } from "lucide-react";
+import { GraduationCap, Cpu, Layers, Compass } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/providers";
@@ -13,7 +13,7 @@ export function BentoAbout() {
 
   return (
     <section
-      id="about"
+      id="about" tabIndex={-1}
       aria-labelledby="about-heading"
       className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20"
     >
@@ -32,7 +32,7 @@ export function BentoAbout() {
       </BlurFade>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
-        <BlurFade delay={0.05} className="md:col-span-4">
+        <BlurFade delay={0.05} className="md:col-span-3">
           <Card className="h-full border-border/80 bg-card/90 transition-colors hover:border-emerald-500/35">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-base font-semibold">
@@ -51,20 +51,20 @@ export function BentoAbout() {
           </Card>
         </BlurFade>
 
-        <BlurFade delay={0.1} className="md:col-span-2">
+        <BlurFade delay={0.1} className="md:col-span-3">
           <Card className="h-full border-emerald-500/25 bg-card/90 transition-colors hover:border-emerald-500/45">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <span className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                {t.mbtiLabel}
+                {t.educationLabel}
               </span>
-              <Brain className="h-4 w-4 text-primary" aria-hidden="true" />
+              <GraduationCap className="h-4 w-4 text-primary" aria-hidden="true" />
             </CardHeader>
             <CardContent className="space-y-2">
               <p className="font-mono text-lg font-bold text-primary">
-                {t.mbtiValue}
+                {t.educationValue}
               </p>
               <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                {t.mbtiSummary}
+                {t.educationSummary}
               </p>
             </CardContent>
           </Card>

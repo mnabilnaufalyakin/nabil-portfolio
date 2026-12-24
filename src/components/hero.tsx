@@ -2,6 +2,7 @@
 
 import { ArrowRight, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CV_URL } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/components/providers";
 import { dictionary } from "@/data/dictionary";
@@ -21,10 +22,10 @@ export function Hero() {
           <div className="max-w-3xl">
             <Badge
               variant="secondary"
-              className="mb-4 gap-1.5 border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300"
+              className="mb-4 h-auto max-w-full whitespace-normal text-balance gap-1.5 border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {t.badge}
+              <span>{t.badge}</span>
             </Badge>
 
             <div>
@@ -56,6 +57,13 @@ export function Hero() {
                   {t.secondaryCta}
                 </a>
               </Button>
+              {CV_URL && (
+                <Button asChild variant="outline" size="lg" className="min-h-11">
+                  <a href={CV_URL} download>
+                    {locale === "id" ? "Unduh CV" : "Download CV"}
+                  </a>
+                </Button>
+              )}
             </div>
           </div>
         </EmeraldFrame>

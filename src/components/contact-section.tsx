@@ -58,7 +58,7 @@ const DIRECT_LINKS = [
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/muhammad-nabil-naufal-yakin",
+    value: "Muhammad Nabil Naufal Yakin",
     href: SOCIAL_LINKS.linkedin,
     icon: Briefcase,
     external: true,
@@ -94,11 +94,11 @@ function CopyEmailButton({ email }: { email: string }) {
         type="button"
         variant="outline"
         aria-label={t.copyEmail}
+        title={copied ? t.emailCopied : t.copyEmail}
         onClick={copyEmail}
-        className="min-h-11 min-w-11 w-full gap-2 touch-manipulation active:opacity-80"
+        className="absolute right-2 top-1/2 -translate-y-1/2 size-11 min-h-11 min-w-11 p-0 touch-manipulation active:opacity-80"
       >
         <Icon aria-hidden="true" className={copied ? "text-emerald-400" : undefined} />
-        {copied ? t.emailCopied : t.copyEmail}
       </Button>
       <div role="status" aria-live="polite" className="text-sm text-muted-foreground">
         {copied && <span className="sr-only">{t.emailCopied}</span>}
@@ -154,7 +154,7 @@ export function ContactSection() {
 
   return (
     <section
-      id="contact"
+      id="contact" tabIndex={-1}
       aria-labelledby="contact-heading"
       className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20"
     >
@@ -355,7 +355,7 @@ export function ContactSection() {
                       : undefined}
                     target={item.external ? "_blank" : undefined}
                     rel={item.external ? "noopener noreferrer" : undefined}
-                    className="flex items-center gap-3 rounded-lg border border-border/70 bg-background/60 p-3 transition-colors hover:border-emerald-500/40 hover:bg-accent/40"
+                    className={`flex items-center gap-3 rounded-lg border border-border/70 bg-background/60 p-3 transition-colors hover:border-emerald-500/40 hover:bg-accent/40 ${item.external ? "" : "pr-14"}`}
                   >
                     <div className="flex h-9 w-9 select-none shrink-0 items-center justify-center rounded-md border border-emerald-500/20 bg-emerald-500/10 text-primary">
                       <Icon className="h-4 w-4" aria-hidden="true" />
@@ -365,7 +365,7 @@ export function ContactSection() {
                         {item.label}
                       </p>
                       <p className={`font-mono text-xs font-medium text-foreground sm:text-sm ${
-                        item.external ? "truncate" : "select-text [overflow-wrap:anywhere]"
+                        item.external ? "break-words" : "select-text [overflow-wrap:anywhere]"
                       }`}>
                         {item.value}
                       </p>
@@ -375,11 +375,9 @@ export function ContactSection() {
                 if (item.external) return link;
 
                 return (
-                  <div key={item.label}>
+                  <div key={item.label} className="relative">
                     {link}
-                    <div className="mt-2">
-                      <CopyEmailButton email={item.value} />
-                    </div>
+                    <CopyEmailButton email={item.value} />
                   </div>
                 );
               })}
