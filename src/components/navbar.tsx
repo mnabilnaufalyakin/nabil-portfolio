@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { Globe, Menu } from "lucide-react";
@@ -38,9 +39,17 @@ export function Navbar({ mainId = "main-content" }: { mainId?: string }) {
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/#"
-          className="py-3 select-none font-mono text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-primary"
+          aria-label={locale === "id" ? "Nabil - Beranda" : "Nabil - Home"}
+          className="group inline-flex size-11 shrink-0 select-none items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
         >
-          nabil<span className="text-primary">.</span>dev
+          <Image
+            src="/brand/nabil-inverse.svg"
+            alt="Nabil"
+            width={27}
+            height={36}
+            unoptimized
+            className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:-rotate-6"
+          />
         </Link>
 
         <nav
